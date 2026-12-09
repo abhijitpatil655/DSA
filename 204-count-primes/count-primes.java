@@ -4,6 +4,7 @@ class Solution {
 
         boolean[] isPrime = new boolean[n];
 
+        //Mark all elements from 2 to 9 of array as true first
         for(int i = 2; i < n; i++) {
             isPrime[i] = true;
         }
@@ -12,12 +13,14 @@ class Solution {
 
             if(isPrime[i]) {
 
+                // Eliminate all the multiples of i
                 for(int j = i * i; j < n; j += i) {
                     isPrime[j] = false;
                 }
             }
         }
 
+            //count remaining numbers after eleminating all the multiples
         int count = 0;
 
         for(int i = 2; i < n; i++) {
